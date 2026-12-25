@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioQuest</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <h1>BioQuest chạy được rồi</h1>
+    <div id="test-list"></div>
+  </main>
+  <script type="module">
+    import './js/main.js';
+    import { get } from './js/api.js';
+    import { loadInto, esc } from './js/ui.js';
+    loadInto(
+      document.getElementById('test-list'),
+      () => get('/courses'),
+      (items) => '<ul>' + items.map((c) => `<li>${esc(c.title)}</li>`).join('') + '</ul>'
+    );
+  </script>
+</body>
+</html>
