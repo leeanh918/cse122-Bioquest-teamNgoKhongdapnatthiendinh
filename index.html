@@ -3,25 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BioQuest</title>
+  <meta name="description" content="BioQuest: học Sinh học trực quan với sơ đồ tế bào tương tác, thí nghiệm ảo và bài tập có lời giải từng bước.">
+  <title>BioQuest - Nhìn thấy sinh học</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header id="site-header"></header>
-  <main class="container section">
-    <h1>BioQuest chạy được rồi</h1>
-    <div id="test-list"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="section hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Nền tảng học Sinh học trực quan</span>
+          <h1>Nhìn thấy sinh học, không chỉ học thuộc</h1>
+          <p class="muted">Khám phá những ý tưởng sống động phía sau mỗi khái niệm: từ tế bào bé nhỏ đến hệ sinh thái rộng lớn.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="courses.html">Khám phá khóa học</a>
+            <a class="btn btn-secondary" href="login.html">Dành cho giảng viên</a>
+          </div>
+        </div>
+
+        <figure class="hero-art">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Sơ đồ tế bào động vật có ba điểm tương tác">
+            <ellipse cx="200" cy="150" rx="180" ry="125" fill="var(--primary-100)" stroke="#64748b" stroke-width="4"/>
+            <g class="org" data-organelle="nucleus" tabindex="0" role="button" aria-label="Nhân tế bào">
+              <circle cx="200" cy="140" r="48" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>
+              <circle cx="212" cy="132" r="14" fill="#7c3aed"/>
+            </g>
+            <g class="org" data-organelle="mito" tabindex="0" role="button" aria-label="Ti thể">
+              <ellipse cx="108" cy="190" rx="34" ry="18" fill="#ffedd5" stroke="#ea580c" stroke-width="3" transform="rotate(-18 108 190)"/>
+            </g>
+            <g class="org" data-organelle="golgi" tabindex="0" role="button" aria-label="Bộ máy Golgi">
+              <path d="M268 200 q36 -16 72 0 M264 215 q40 -16 80 0 M268 230 q36 -16 72 0" fill="none" stroke="#db2777" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <figcaption id="organelle-caption" class="muted" aria-live="polite">Chọn một điểm trên sơ đồ để khám phá bào quan.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- VẤN ĐỀ -> GIẢI PHÁP -->
+    <section class="section">
+      <div class="container">
+        <span class="badge">Học tốt hơn</span>
+        <h2>Học Sinh học có thể khó hơn mức cần thiết</h2>
+        <p class="muted">BioQuest biến điểm nghẽn quen thuộc thành trải nghiệm học tập chủ động.</p>
+        <div class="grid grid-3">
+          <article class="card">
+            <span class="step-no">01</span>
+            <h3>Học thuộc rời rạc</h3>
+            <p class="muted">Kết nối các khái niệm thành câu chuyện dễ nhớ, dễ vận dụng.</p>
+          </article>
+          <article class="card">
+            <span class="step-no">02</span>
+            <h3>Khó hình dung</h3>
+            <p class="muted">Quan sát cấu trúc vi mô và quá trình sinh học qua mô phỏng.</p>
+          </article>
+          <article class="card">
+            <span class="step-no">03</span>
+            <h3>Thiếu phản hồi</h3>
+            <p class="muted">Biết mình đã hiểu đến đâu và tự tin chọn bước tiếp theo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÀI GIẢNG NỔI BẬT (lấy từ API) -->
+    <section class="section">
+      <div class="container">
+        <span class="badge">Thư viện học tập</span>
+        <h2>Bài giảng nổi bật</h2>
+        <p class="muted">Đi sâu vào chủ đề cốt lõi với mô phỏng, câu hỏi và tình huống thực tế.</p>
+        <div id="featured"></div>
+        <p><a class="btn btn-secondary" href="courses.html">Xem tất cả khóa học</a></p>
+      </div>
+    </section>
+
+    <!-- CÁCH HỌC -->
+    <section class="section">
+      <div class="container">
+        <span class="badge">Cách học</span>
+        <h2>Từ tò mò đến thấu hiểu</h2>
+        <ol class="steps">
+          <li><strong>Quan sát</strong><span class="muted">Chọn từng bào quan trên sơ đồ tương tác.</span></li>
+          <li><strong>Mô phỏng</strong><span class="muted">Xem quá trình sinh học theo từng bước.</span></li>
+          <li><strong>Luyện tập</strong><span class="muted">Làm bài tập và xem lời giải từng bước.</span></li>
+          <li><strong>Theo dõi</strong><span class="muted">Xem điểm và tiến độ học của bạn.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>Sẵn sàng khám phá sinh học theo cách mới?</h2>
+          <p>Tạo tài khoản miễn phí và bắt đầu từ bài đầu tiên.</p>
+        </div>
+        <a class="btn btn-light" href="courses.html#register">Đăng ký ngay</a>
+      </div>
+    </section>
   </main>
-  <script type="module">
-    import './js/main.js';
-    import { get } from './js/api.js';
-    import { loadInto, esc } from './js/ui.js';
-    loadInto(
-      document.getElementById('test-list'),
-      () => get('/courses'),
-      (items) => '<ul>' + items.map((c) => `<li>${esc(c.title)}</li>`).join('') + '</ul>'
-    );
-  </script>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>BioQuest</strong><br><span class="muted">Học Sinh học trực quan.</span></p>
+      <nav aria-label="Liên kết chân trang">
+        <a href="courses.html">Khóa học</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="login.html">Đăng nhập</a>
+      </nav>
+      <p class="muted">&copy; 2026 BioQuest. Dự án môn CSE122.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>
