@@ -1,0 +1,9 @@
+{
+  "courses": [
+    { "id": 1, "title": "Sinh học tế bào", "semester": "HKI", "topic": "te-bao", "status": "active", "description": "Cấu trúc và chức năng của tế bào." },
+    { "id": 2, "title": "Di truyền học", "semester": "HKII", "topic": "di-truyen", "status": "active", "description": "Quy luật Menđen và phả hệ." },
+    { "id": 3, "title": "Sinh học cơ thể", "semester": "HKII", "topic": "co-the", "status": "active", "description": "Quang hợp và hô hấp." },
+    { "id": 4, "title": "Sinh thái học", "semester": "HKI", "topic": "sinh-thai", "status": "archived", "description": "Quần thể và hệ sinh thái." }
+  ],
+  "lessons": []
+}
