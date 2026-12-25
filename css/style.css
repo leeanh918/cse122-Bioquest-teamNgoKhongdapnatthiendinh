@@ -93,3 +93,40 @@ p { margin: 0 0 12px; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   h1 { font-size: 44px; }
 }
+/* ===== Trang chủ ===== */
+.hero-grid { display: grid; gap: 24px; align-items: center; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.hero-art { margin: 0; text-align: center; }
+.hero-art svg { width: 100%; max-width: 460px; }
+.org { cursor: pointer; transition: opacity .2s, filter .2s; }
+.org:hover, .org:focus-visible { filter: drop-shadow(0 0 6px var(--primary)); outline: none; }
+.org.is-selected { filter: drop-shadow(0 0 8px var(--primary)); }
+
+.step-no { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--primary-100); color: var(--primary-dark); font-weight: 700; margin-bottom: 8px; }
+
+.lesson-thumb { display: grid; place-items: center; height: 120px; border-radius: var(--radius-sm); background: var(--primary-100); color: var(--primary-dark); font-weight: 700; margin-bottom: 12px; }
+.lesson-meta { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+
+.steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: 4px; padding: 16px 16px 16px 64px; position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.steps li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; }
+
+.cta { background: var(--primary); color: #fff; padding: 40px 0; }
+.cta-inner { display: grid; gap: 16px; align-items: center; }
+.cta h2, .cta p { color: #fff; margin-bottom: 4px; }
+.btn-light { background: #fff; color: var(--primary-dark); }
+
+.site-footer { background: #0f172a; color: #f8fafc; padding: 32px 0; }
+.site-footer a { color: #cbd5e1; margin-right: 16px; }
+.site-footer .muted { color: #94a3b8; }
+.footer-grid { display: grid; gap: 16px; }
+
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .cta-inner { grid-template-columns: 1fr auto; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(4, 1fr); }
+}
