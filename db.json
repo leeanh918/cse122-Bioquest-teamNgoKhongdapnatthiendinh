@@ -11,5 +11,23 @@
     { "id": 3, "courseId": 3, "order": 1, "title": "Sinh thái học quần thể", "summary": "Mô phỏng biến động quần thể trong môi trường sống.", "duration": 18, "tag": "Sinh thái", "status": "published" },
     { "id": 4, "courseId": 1, "order": 2, "title": "Nguyên phân và giảm phân", "summary": "Theo dõi từng kỳ của quá trình phân bào.", "duration": 20, "tag": "Phân bào", "status": "draft" }
   ],
-  "students": []
+  "students": [],
+    "virtualLabs": [
+    { "id": "1", "type": "mitosis", "title": "Nguyên phân", "steps": [
+      { "name": "Kỳ trung gian", "note": "DNA được nhân đôi, chuẩn bị phân chia." },
+      { "name": "Kỳ đầu", "note": "Nhiễm sắc thể co xoắn, màng nhân tiêu biến dần." },
+      { "name": "Kỳ giữa", "note": "Nhiễm sắc thể kép xếp một hàng ở mặt phẳng xích đạo." },
+      { "name": "Kỳ sau", "note": "Hai nhiễm sắc tử tách nhau, đi về hai cực." },
+      { "name": "Kỳ cuối", "note": "Hai nhân mới hình thành." },
+      { "name": "Phân chia tế bào chất", "note": "Tạo ra hai tế bào con giống nhau." }
+    ] },
+    { "id": "2", "type": "photo", "title": "Quang hợp", "steps": [
+      { "name": "Hấp thụ ánh sáng", "note": "Diệp lục ở màng thylakoid hấp thụ ánh sáng." },
+      { "name": "Quang phân li nước", "note": "Nước bị phân li, giải phóng O₂." },
+      { "name": "Tạo ATP và NADPH", "note": "Năng lượng ánh sáng được chuyển vào ATP và NADPH." },
+      { "name": "Chu trình Calvin", "note": "CO₂ được cố định trong chất nền lục lạp." },
+      { "name": "Tạo đường", "note": "ATP và NADPH được dùng để tổng hợp đường." }
+    ] }
+  ],
+  "labResults": []
 }
