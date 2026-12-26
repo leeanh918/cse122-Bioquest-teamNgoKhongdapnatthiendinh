@@ -46,7 +46,7 @@ export function initCellDiagram(root) {
 
   function draw(type) {
     svg.innerHTML = CELLS[type].map(([key, shape]) =>
-      `<g class="org" data-key="${key}" tabindex="0" role="button" aria-label="${INFO[key][0]}">${shape}</g>`).join('');
+      `<g class="org" data-key="${key}" tabindex="0" role="button" aria-label="${INFO[key][0]}"><title>${INFO[key][0]}</title>${shape}</g>`).join('');
     panel.textContent = 'Nhấp vào một bào quan để xem chi tiết.';
   }
 
