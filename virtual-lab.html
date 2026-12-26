@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thí nghiệm ảo - BioQuest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <h1>Thí nghiệm ảo</h1>
+    <p id="status" aria-live="polite">Đang tải…</p>
+    <div id="lab" hidden>
+      <label for="picker">Chọn thí nghiệm:</label>
+      <select id="picker"></select>
+      <p><progress id="bar" value="1" max="1"></progress> <span id="count"></span></p>
+      <svg id="art" viewBox="0 0 400 220" style="width:100%;max-width:600px" aria-hidden="true"></svg>
+      <div class="card" aria-live="polite">
+        <h2 id="name"></h2>
+        <p id="note"></p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="prev">Trước</button>
+      <button type="button" class="btn btn-primary" id="next">Tiếp</button>
+      <form id="form" novalidate>
+        <p><label for="observation">Ghi lại quan sát của bạn:</label></p>
+        <textarea id="observation" rows="3"></textarea>
+        <p id="message" aria-live="polite"></p>
+        <button class="btn btn-primary">Lưu kết quả</button>
+      </form>
+    </div>
+  </main>
+    <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>BioQuest</strong><br><span class="muted">Học Sinh học trực quan.</span></p>
+      <p class="muted">&copy; 2026 BioQuest. Dự án môn CSE122.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/virtual-lab.js"></script>
+</body>
+</html>
