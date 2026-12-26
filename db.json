@@ -10,5 +10,6 @@
     { "id": 2, "courseId": 2, "order": 1, "title": "Di truyền phân tử và DNA", "summary": "Theo dõi thông tin di truyền từ DNA đến protein.", "duration": 18, "tag": "DNA", "status": "published" },
     { "id": 3, "courseId": 3, "order": 1, "title": "Sinh thái học quần thể", "summary": "Mô phỏng biến động quần thể trong môi trường sống.", "duration": 18, "tag": "Sinh thái", "status": "published" },
     { "id": 4, "courseId": 1, "order": 2, "title": "Nguyên phân và giảm phân", "summary": "Theo dõi từng kỳ của quá trình phân bào.", "duration": 20, "tag": "Phân bào", "status": "draft" }
-  ]
+  ],
+  "students": []
 }
