@@ -154,3 +154,6 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
 @media (min-width: 1024px) {
   .courses-layout { grid-template-columns: 260px 1fr; }
 }
+.cell-svg { width: 100%; max-width: 600px; display: block; margin: 16px 0; }
+.cell-svg .org { cursor: pointer; }
+.cell-svg .org:hover, .cell-svg .org:focus-visible, .cell-svg .selected { filter: drop-shadow(0 0 6px #f59e0b); }
