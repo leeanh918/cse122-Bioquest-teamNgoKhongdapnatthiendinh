@@ -9,8 +9,11 @@
   - Tự sửa lỗi đặt sai thư mục: courses.js nằm trong js/modules và db.json bị kéo nhầm vào js/, đã chuyển lại đúng chỗ.
   - Tự thêm bảng students vào db.json để form đăng ký ghi được dữ liệu.
   - Tự cài Node.js và xử lý lỗi PowerShell chặn npm/npx bằng Set-ExecutionPolicy.
-  - Tự đọc code và chỉnh [ví dụ: màu chủ đạo, số bài giảng nổi bật, thông báo lỗi, tên nhãn trên giao diện].
-  - Tự thêm/sửa: bộ lọc, trường dữ liệu, lưu ngày nộp bài ở my-progress/exam-taking.
+  - Tự đọc code và chỉnh: màu chủ đạo, số bài giảng nổi bật, thông báo lỗi, tên nhãn trên giao diện.
+  - Tự thêm/sửa:
+    Sửa cho my-progress lưu ngày nộp bài (commit fix: save submission date của bạn đã có thật).
+    Đổi tên nhánh, tên commit, link PR.
+    Tự thử và đọc lỗi trong Console.
 - Lỗi gặp phải: trang tự tải lại do Live Server theo dõi db.json; json-server beta không hiểu _limit; dữ liệu thử lọt vào db.json
 - Cách kiểm chứng: chạy trên trình duyệt, thử từng chức năng
 - Điều học được:
