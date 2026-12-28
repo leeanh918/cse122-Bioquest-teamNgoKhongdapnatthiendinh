@@ -136,12 +136,5 @@
       ]
     }
   ],
-  "labResults": [
-    {
-      "labId": "1",
-      "observation": "haylamluona",
-      "createdAt": "2026-12-26T08:09:51.623Z",
-      "id": 1
-    }
-  ]
+  "labResults": []
 }
