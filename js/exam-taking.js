@@ -55,7 +55,7 @@ async function finish() {
   $('send').disabled = true;
   $('form').querySelectorAll('fieldset').forEach((f) => { f.disabled = true; });
   try {
-    await post('/submissions', { studentId: 'demo', examId: exam.id, answers: given, correct, choices, status: 'pending' });
+    await post('/submissions', { createdAt: new Date().toISOString(), studentId: 'demo', examId: exam.id, answers: given, correct, choices, status: 'pending' });
     $('message').textContent = `Đã nộp. Đúng ${correct}/${choices} câu trắc nghiệm, câu tự luận đang chờ chấm.`;
   } catch (error) {
     $('message').textContent = 'Không nộp được. Hãy kiểm tra json-server rồi bấm Nộp bài lại.';

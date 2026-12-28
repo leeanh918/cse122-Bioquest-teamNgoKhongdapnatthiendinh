@@ -51,6 +51,7 @@ async function submit(event) {
   }
   const correct = value === current.answer;
   const data = {
+    createdAt: new Date().toISOString(),
     studentId: 'demo',
     exerciseId: current.id,
     answer: value,
