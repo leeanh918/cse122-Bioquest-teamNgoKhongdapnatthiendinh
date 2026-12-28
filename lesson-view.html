@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Học bài - BioQuest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <p id="status" aria-live="polite">Đang tải bài học…</p>
+    <div id="lesson" hidden>
+      <label for="picker">Chọn bài:</label>
+      <select id="picker"></select>
+      <h1 id="title"></h1>
+      <p id="summary"></p>
+      <button type="button" class="btn btn-primary" id="done"></button>
+      <div id="cell"></div>
+      <h2>Flashcard</h2>
+      <button type="button" class="card" id="flash"></button>
+      <h2>Quiz nhanh</h2>
+      <p id="question"></p>
+      <div id="answers"></div>
+      <p id="result" aria-live="polite"></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p><strong>BioQuest</strong><br><span class="muted">Học Sinh học trực quan.</span></p>
+      <p class="muted">&copy; 2026 BioQuest. Dự án môn CSE122.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/lesson-view.js"></script>
+</body>
+</html>
