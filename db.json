@@ -136,5 +136,15 @@
       ]
     }
   ],
-  "labResults": []
+  "labResults": [],
+    "exercises": [
+    { "id": "1", "type": "choice", "title": "Lai một cặp tính trạng",
+      "question": "Phép lai Aa × Aa (A trội hoàn toàn) cho tỉ lệ kiểu hình nào?",
+      "options": ["1 : 1", "3 : 1", "1 : 2 : 1"], "answer": "3 : 1",
+      "steps": ["Mỗi bố mẹ Aa tạo hai loại giao tử: A và a.", "Tổ hợp giao tử được 1 AA : 2 Aa : 1 aa.", "AA và Aa có kiểu hình trội, nên tỉ lệ là 3 trội : 1 lặn."] },
+    { "id": "2", "type": "essay", "title": "Phân tích phả hệ",
+      "question": "Bố mẹ bình thường sinh con gái mắc bệnh. Bệnh do gen trội hay lặn, trên NST thường hay giới tính? Giải thích.",
+      "steps": ["Bố mẹ bình thường mà con mắc bệnh, nên gen gây bệnh là gen lặn.", "Nếu gen lặn nằm trên X, con gái mắc bệnh phải nhận alen bệnh từ cả bố.", "Khi đó bố phải mắc bệnh, trái với đề bài.", "Vậy gen gây bệnh là gen lặn trên NST thường."] }
+  ],
+  "submissions": []
 }
