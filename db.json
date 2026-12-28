@@ -146,7 +146,11 @@
       "question": "Bố mẹ bình thường sinh con gái mắc bệnh. Bệnh do gen trội hay lặn, trên NST thường hay giới tính? Giải thích.",
       "steps": ["Bố mẹ bình thường mà con mắc bệnh, nên gen gây bệnh là gen lặn.", "Nếu gen lặn nằm trên X, con gái mắc bệnh phải nhận alen bệnh từ cả bố.", "Khi đó bố phải mắc bệnh, trái với đề bài.", "Vậy gen gây bệnh là gen lặn trên NST thường."] }
   ],
-  "submissions": [],
+    "submissions": [
+    { "id": 101, "studentId": "demo", "exerciseId": "1", "status": "graded", "score": 10, "createdAt": "2026-12-20" },
+    { "id": 102, "studentId": "demo", "examId": "1", "status": "pending", "correct": 2, "choices": 3, "createdAt": "2026-12-22" },
+    { "id": 103, "studentId": "demo", "exerciseId": "2", "status": "pending", "score": null, "createdAt": "2026-12-24" }
+  ],
     "exams": [
     { "id": "1", "title": "Kiểm tra nhanh Sinh học", "minutes": 5, "questions": [
       { "text": "Bào quan nào tạo ATP?", "options": ["Ti thể", "Ribosome", "Lysosome"], "answer": "Ti thể" },
