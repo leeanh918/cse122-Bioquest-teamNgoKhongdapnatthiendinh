@@ -1,0 +1,7 @@
+.grade-layout { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
+.grade-layout > * { min-width: 0; }
+.grade-item { display: grid; gap: 4px; width: 100%; margin-bottom: 8px; padding: 10px 12px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.grade-item[aria-current="true"] { border-color: var(--primary); background: var(--primary-100); }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+#work { margin-bottom: 16px; }
+@media (min-width: 900px) { .grade-layout { grid-template-columns: 320px 1fr; } }
