@@ -1,0 +1,12 @@
+.lab-layout { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
+.lab-layout > * { min-width: 0; }
+.field-row { display: grid; gap: 0 16px; }
+.lab-item { display: grid; gap: 4px; width: 100%; margin-bottom: 8px; padding: 10px 12px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.lab-item[aria-current="true"] { border-color: var(--primary); background: var(--primary-100); }
+#steps { padding-left: 20px; }
+#steps li { margin-bottom: 12px; }
+.step-buttons, .lab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-actions { justify-content: flex-end; margin-top: 16px; }
+.lab-actions .btn-danger { margin-right: auto; }
+@media (min-width: 768px) { .field-row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .lab-layout { grid-template-columns: 320px 1fr; } }
