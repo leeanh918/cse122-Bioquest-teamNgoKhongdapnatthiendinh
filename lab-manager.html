@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý thí nghiệm ảo - BioQuest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lab-manager.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <h1>Quản lý thí nghiệm ảo</h1>
+    <div class="lab-layout">
+      <section class="card" aria-labelledby="list-title">
+        <h2 id="list-title">Danh sách thí nghiệm</h2>
+        <button type="button" class="btn btn-primary" id="new">+ Thí nghiệm mới</button>
+        <div class="field">
+          <label for="search">Tìm thí nghiệm</label>
+          <input id="search" type="search" placeholder="Nhập tên...">
+        </div>
+        <div id="list" aria-live="polite"></div>
+      </section>
+
+      <form class="card" id="form" novalidate>
+        <h2 id="form-title">Thí nghiệm mới</h2>
+        <div class="field">
+          <label for="title">Tên thí nghiệm</label>
+          <input id="title" maxlength="100">
+          <span class="field-error" id="title-error"></span>
+        </div>
+        <div class="field">
+          <label for="type">Loại mô phỏng (quyết định hình vẽ)</label>
+          <select id="type">
+            <option value="mitosis">Nguyên phân</option>
+            <option value="photo">Quang hợp</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="courseId">Khóa học</label>
+            <select id="courseId"></select>
+            <span class="field-error" id="courseId-error"></span>
+          </div>
+          <div class="field">
+            <label for="chapter">Chương số</label>
+            <input id="chapter" type="number" min="1" max="30">
+            <span class="field-error" id="chapter-error"></span>
+          </div>
+        </div>
+
+        <h3>Kịch bản mô phỏng theo bước</h3>
+        <ol id="steps"></ol>
+        <span class="field-error" id="steps-error"></span>
+        <button type="button" class="btn btn-secondary" id="add-step">+ Thêm bước</button>
+
+        <h3>Xem thử</h3>
+        <div class="card" aria-live="polite">
+          <p class="muted" id="count"></p>
+          <strong id="step-name"></strong>
+          <p id="step-note"></p>
+          <button type="button" class="btn btn-secondary" id="prev">Trước</button>
+          <button type="button" class="btn btn-secondary" id="next">Tiếp</button>
+        </div>
+
+        <div class="lab-actions">
+          <button type="button" class="btn btn-danger" id="delete" hidden>Xóa</button>
+          <button type="submit" class="btn btn-primary">Lưu thí nghiệm</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="js/lab-manager.js"></script>
+</body>
+</html>
