@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thống kê lớp học - BioQuest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/class-stats.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <h1>Thống kê lớp học</h1>
+    <div id="status" aria-live="polite"></div>
+    <div id="content" hidden>
+      <div class="stat-row" id="summary"></div>
+      <div class="stat-layout">
+        <section class="card" aria-labelledby="score-title">
+          <h2 id="score-title">Biểu đồ điểm</h2>
+          <p class="muted">Số bài đã chấm theo từng mức điểm.</p>
+          <div id="scores"></div>
+        </section>
+        <section class="card" aria-labelledby="level-title">
+          <h2 id="level-title">Độ khó trong ngân hàng câu hỏi</h2>
+          <p class="muted">Số câu theo độ khó đã đặt.</p>
+          <div id="levels"></div>
+        </section>
+        <section class="card" aria-labelledby="question-title">
+          <h2 id="question-title">Tỉ lệ làm đúng từng câu trắc nghiệm</h2>
+          <p class="muted">Câu khó nhất xếp trên cùng.</p>
+          <div id="questions"></div>
+        </section>
+        <section class="card" aria-labelledby="weak-title">
+          <h2 id="weak-title">Sinh viên yếu</h2>
+          <p class="muted">Điểm trung bình các bài đã chấm dưới 5.</p>
+          <div id="weak"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/class-stats.js"></script>
+</body>
+</html>
