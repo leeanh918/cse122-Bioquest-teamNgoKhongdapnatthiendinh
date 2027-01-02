@@ -1,0 +1,14 @@
+.bank-layout, .exam-layout { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
+.bank-layout > *, .exam-layout > * { min-width: 0; }
+.field-row { display: grid; gap: 0 16px; }
+.bank-item { display: grid; gap: 4px; width: 100%; margin-bottom: 8px; padding: 10px 12px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.bank-item[aria-current="true"] { border-color: var(--primary); background: var(--primary-100); }
+fieldset { min-width: 0; margin: 0 0 16px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.option-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.option-row input[type="text"] { flex: 1; min-width: 0; padding: 8px; font: inherit; }
+.pick { display: flex; gap: 8px; margin-bottom: 8px; }
+.exam-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.bank-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.bank-actions .btn-danger { margin-right: auto; }
+@media (min-width: 768px) { .field-row { grid-template-columns: 1fr 1fr; } .exam-layout { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .bank-layout { grid-template-columns: 320px 1fr; } }
