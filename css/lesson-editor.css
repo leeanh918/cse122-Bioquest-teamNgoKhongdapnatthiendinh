@@ -1,0 +1,13 @@
+.editor-layout { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
+.editor-layout > * { min-width: 0; }
+.field-row { display: grid; gap: 0 16px; }
+.lesson-item { display: grid; gap: 4px; width: 100%; margin-bottom: 8px; padding: 10px 12px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.lesson-item[aria-current="true"] { border-color: var(--primary); background: var(--primary-100); }
+.lesson-item .badge { justify-self: start; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+#preview { margin-bottom: 12px; }
+#preview .cell-svg { display: block; width: 100%; max-width: 420px; }
+.editor-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.editor-actions .btn-danger { margin-right: auto; }
+@media (min-width: 768px) { .field-row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .editor-layout { grid-template-columns: 320px 1fr; } }
