@@ -64,6 +64,10 @@
           </div>
         </div>
         <div class="field">
+          <label for="topic">Chủ đề</label>
+          <select id="topic"><option value="">Chưa đặt chủ đề</option></select>
+        </div>
+        <div class="field">
           <label for="question">Nội dung câu hỏi</label>
           <textarea id="question" rows="3"></textarea>
           <span class="field-error" id="question-error"></span>
@@ -99,6 +103,28 @@
           <input id="minutes" type="number" min="1" max="180" value="15">
           <span class="field-error" id="minutes-error"></span>
         </div>
+        <fieldset>
+          <legend>Sinh bộ câu hỏi tự động</legend>
+          <div class="field">
+            <label for="gen-topic">Chủ đề</label>
+            <select id="gen-topic"><option value="">Mọi chủ đề</option></select>
+          </div>
+          <div class="field">
+            <label for="gen-level">Độ khó</label>
+            <select id="gen-level">
+              <option value="">Mọi độ khó</option>
+              <option value="easy">Dễ</option>
+              <option value="medium">Trung bình</option>
+              <option value="hard">Khó</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gen-count">Số câu</label>
+            <input id="gen-count" type="number" min="1" max="50" value="5">
+          </div>
+          <button type="button" class="btn btn-secondary" id="generate">Sinh câu hỏi</button>
+          <p class="muted" id="gen-message" aria-live="polite">Chọn ngẫu nhiên từ ngân hàng câu hỏi theo quy tắc.</p>
+        </fieldset>
         <fieldset>
           <legend>Chọn câu hỏi</legend>
           <div id="picker"></div>

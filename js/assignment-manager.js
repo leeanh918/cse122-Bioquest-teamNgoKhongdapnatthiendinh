@@ -4,6 +4,7 @@ import { debounce, toast, confirmModal, validate, clearErrors, minLength, range 
 
 // Hợp đồng C-07: giữ đúng cấu trúc practice.js và exam-taking.js đang đọc
 const examsApi = resource('exams');
+const coursesApi = resource('courses');
 const $ = (id) => document.getElementById(id);
 const TYPES = { choice: 'Trắc nghiệm', essay: 'Tự luận' };
 const LEVELS = { easy: 'Dễ', medium: 'Trung bình', hard: 'Khó' };
@@ -23,6 +24,7 @@ let options = [];
 let correct = -1;
 let dirty = false;
 const picked = new Set();
+const topics = new Map();
 
 function element(tag, text, className = '') {
   const el = document.createElement(tag);
@@ -44,7 +46,53 @@ function message(box, text, retry) {
   $(box).replaceChildren(el);
 }
 
-const describe = (x) => `${TYPES[x.type]} · ${LEVELS[x.difficulty] || 'Chưa đặt độ khó'}`;
+const describe = (x) => [TYPES[x.type], LEVELS[x.difficulty] || 'Chưa đặt độ khó', topics.get(x.topic)]
+  .filter(Boolean).join(' · ');
+
+// Xáo trộn Fisher-Yates, không sửa mảng gốc
+function shuffle(list) {
+  const result = [...list];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+// Quy tắc: lọc theo chủ đề và độ khó, rồi lấy ngẫu nhiên đủ số câu
+function generate() {
+  const topic = $('gen-topic').value;
+  const level = $('gen-level').value;
+  const count = Number($('gen-count').value);
+  if (!Number.isInteger(count) || count < 1 || count > 50) {
+    $('gen-message').textContent = 'Số câu phải từ 1 đến 50.';
+    return;
+  }
+  const pool = items.filter((x) => (!topic || x.topic === topic) && (!level || x.difficulty === level));
+  picked.clear();
+  shuffle(pool).slice(0, count).forEach((x) => picked.add(x.id));
+  renderPicker();
+  if (!pool.length) $('gen-message').textContent = 'Không có câu hỏi phù hợp. Hãy đặt chủ đề và độ khó cho câu hỏi.';
+  else if (pool.length < count) $('gen-message').textContent = `Chỉ có ${pool.length} câu phù hợp, đã chọn tất cả.`;
+  else $('gen-message').textContent = `Đã chọn ${count} câu. Kiểm tra lại rồi bấm Tạo đề.`;
+}
+
+async function loadTopics() {
+  try {
+    const courses = await coursesApi.list();
+    courses.forEach((c) => {
+      if (c.topic) topics.set(c.topic, topics.has(c.topic) ? `${topics.get(c.topic)}, ${c.title}` : c.title);
+    });
+    topics.forEach((name, key) => {
+      $('topic').add(new Option(name, key));
+      $('gen-topic').add(new Option(name, key));
+    });
+    $('topic').value = items.find((x) => x.id === currentId)?.topic || '';
+    renderAll();
+  } catch {
+    toast('Không tải được danh sách chủ đề.', 'error');
+  }
+}
 
 function renderList() {
   const q = $('search').value.trim().toLowerCase();
@@ -122,6 +170,7 @@ function fill(item) {
     $('title').value = item.title;
     $('type').value = item.type;
     $('question').value = item.question;
+    $('topic').value = item.topic || '';
     $('steps').value = (item.steps || []).join('\n');
   }
   options = item?.options ? [...item.options] : ['', ''];
@@ -164,6 +213,7 @@ async function save(event) {
   const data = {
     type,
     difficulty: $('difficulty').value,
+    topic: $('topic').value,
     title: values.title.trim(),
     question: values.question.trim(),
     steps,
@@ -241,7 +291,7 @@ async function createExam(event) {
       title: values['exam-title'].trim(),
       minutes: Number(values.minutes),
       questions: chosen.map((x) => (x.type === 'choice'
-        ? { text: x.question, options: x.options, answer: x.answer }
+        ? { text: x.question, options: shuffle(x.options), answer: x.answer }
         : { text: x.question })),
     });
     exams = [...exams, saved];
@@ -289,6 +339,8 @@ $('search').addEventListener('input', debounce(renderList));
 $('filter-type').addEventListener('change', renderList);
 $('filter-level').addEventListener('change', renderList);
 window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+$('generate').addEventListener('click', generate);
 fill(null);
+loadTopics();
 loadItems();
 loadExams();
