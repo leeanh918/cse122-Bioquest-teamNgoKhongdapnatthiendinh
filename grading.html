@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chấm bài & phản hồi - BioQuest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/grading.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <h1>Chấm bài &amp; phản hồi</h1>
+
+    <section class="card" aria-labelledby="weak-title">
+      <h2 id="weak-title">Cảnh báo sinh viên yếu</h2>
+      <p class="muted">Điểm trung bình các bài đã chấm dưới 5.</p>
+      <div id="weak" aria-live="polite"></div>
+    </section>
+
+    <div class="grade-layout">
+      <section class="card" aria-labelledby="list-title">
+        <h2 id="list-title">Bài nộp</h2>
+        <div class="field">
+          <label for="filter">Trạng thái</label>
+          <select id="filter">
+            <option value="pending">Chờ chấm</option>
+            <option value="graded">Đã chấm</option>
+            <option value="">Tất cả</option>
+          </select>
+        </div>
+        <div id="list" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="detail-title">
+        <h2 id="detail-title">Chọn một bài nộp</h2>
+        <form id="form" novalidate hidden>
+          <div id="work"></div>
+          <div class="field">
+            <label for="score">Điểm (0 đến 10)</label>
+            <input id="score" type="number" min="0" max="10" step="0.1">
+            <span class="field-error" id="score-error"></span>
+          </div>
+          <div class="field">
+            <label for="feedback">Nhận xét</label>
+            <textarea id="feedback" rows="4"></textarea>
+            <span class="field-error" id="feedback-error"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Lưu điểm và nhận xét</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/grading.js"></script>
+</body>
+</html>
