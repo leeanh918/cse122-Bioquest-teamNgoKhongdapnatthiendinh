@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soạn bài giảng - BioQuest</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lesson-editor.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="container section">
+    <h1>Soạn bài giảng</h1>
+    <div class="editor-layout">
+      <section class="card" aria-labelledby="list-title">
+        <h2 id="list-title">Danh sách bài</h2>
+        <button type="button" class="btn btn-primary" id="new">+ Bài mới</button>
+        <div class="field">
+          <label for="search">Tìm bài</label>
+          <input id="search" type="search" placeholder="Nhập tên bài...">
+        </div>
+        <div class="field">
+          <label for="filter">Trạng thái</label>
+          <select id="filter">
+            <option value="">Tất cả</option>
+            <option value="draft">Bản nháp</option>
+            <option value="published">Đã xuất bản</option>
+          </select>
+        </div>
+        <div id="list" aria-live="polite"></div>
+      </section>
+
+      <form class="card" id="form" novalidate>
+        <h2 id="form-title">Bài mới</h2>
+        <p><span class="badge badge-draft" id="badge">Bản nháp</span></p>
+        <div class="field">
+          <label for="title">Tiêu đề</label>
+          <input id="title" maxlength="120">
+          <span class="field-error" id="title-error"></span>
+        </div>
+        <div class="field">
+          <label for="courseId">Khóa học</label>
+          <select id="courseId"></select>
+          <span class="field-error" id="courseId-error"></span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tag">Chủ đề</label>
+            <select id="tag">
+              <option>Tế bào</option><option>DNA</option><option>Sinh thái</option><option>Phân bào</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="duration">Thời lượng (phút)</label>
+            <input id="duration" type="number" min="1" max="180">
+            <span class="field-error" id="duration-error"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="summary">Tóm tắt</label>
+          <textarea id="summary" rows="2"></textarea>
+          <span class="field-error" id="summary-error"></span>
+        </div>
+        <div class="field">
+          <label for="content">Nội dung</label>
+          <textarea id="content" rows="8"></textarea>
+          <span class="field-error" id="content-error"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="diagram"> Nhúng sơ đồ tế bào</label>
+        <div id="preview" hidden></div>
+        <div class="editor-actions">
+          <button type="button" class="btn btn-danger" id="delete" hidden>Xóa</button>
+          <button type="submit" class="btn btn-secondary" value="draft">Lưu nháp</button>
+          <button type="submit" class="btn btn-primary" value="published">Xuất bản</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="js/lesson-editor.js"></script>
+</body>
+</html>
